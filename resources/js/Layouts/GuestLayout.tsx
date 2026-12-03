@@ -17,7 +17,7 @@ export default function GuestLayout({ children }: PropsWithChildren) {
                             IAI PERSIS BANDUNG
                         </h1>
                         <p className="text-xs text-[#5C6B73] font-medium mt-0.5">
-                            Program Studi Pendidikan Islam Anak Usia Dini (PIAUD)
+                            Program Studi Ilmu Al-Qur’an dan Tafsir (IAT)
                         </p>
                     </div>
                 </Link>

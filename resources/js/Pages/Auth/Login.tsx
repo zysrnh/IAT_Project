@@ -29,7 +29,7 @@ export default function Login({
 
     return (
         <GuestLayout>
-            <Head title="Masuk ke Panel Pengelola - PIAUD IAI Persis" />
+            <Head title="Masuk ke Panel Pengelola - IAT IAI Persis" />
 
             <div className="mb-6 pb-4 border-b border-[#E3DAC7]">
                 <h2 className="font-serif font-bold text-lg text-[#1B2A2F]">
@@ -57,7 +57,7 @@ export default function Login({
                         value={data.email}
                         className="mt-1.5 block w-full px-3.5 py-2.5 text-xs border border-[#E3DAC7] rounded-xl focus:border-[#0F4C3A] focus:ring-[#0F4C3A]"
                         autoComplete="username"
-                        placeholder="contoh: admin@piaud.iaipibandung.ac.id"
+                        placeholder="contoh: admin@iat.iaipibandung.ac.id"
                         isFocused={true}
                         onChange={(e) => setData('email', e.target.value)}
                     />
@@ -124,7 +124,7 @@ export default function Login({
 
             <div className="mt-6 pt-4 border-t border-[#E3DAC7] text-center">
                 <p className="text-[11px] text-[#5C6B73]">
-                    Hanya untuk pengelola resmi Program Studi PIAUD IAI Persis Bandung.
+                    Hanya untuk pengelola resmi Program Studi IAT IAI Persis Bandung.
                 </p>
             </div>
         </GuestLayout>

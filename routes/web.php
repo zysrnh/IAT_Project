@@ -7,7 +7,7 @@ use Inertia\Inertia;
 
 /*
 |--------------------------------------------------------------------------
-| Public Routes (Portal Mahasiswa & Publik S1 PIAUD)
+| Public Routes (Portal Program Studi S1 IAT)
 |--------------------------------------------------------------------------
 */
 
@@ -16,59 +16,29 @@ Route::get('/', function () {
         return [
             'id' => $l->id,
             'name' => $l->name,
-            'nip' => $l->nip ?: ($l->nidn ?: '-'),
-            'role' => $l->role,
-            'expertise' => $l->expertise,
-            'photoUrl' => $l->photo_url ?: '/images/piaud/team-1.jpg',
+            'nidn' => $l->nidn ?: ($l->nip ?: null),
+            'role' => $l->role ?: null,
+            'expertise' => $l->expertise ?: null,
+            'photoUrl' => $l->photo_url ?: null,
         ];
     });
 
-    $articles = \App\Models\Article::with('category')->latest()->get()->map(function ($a) {
+    $news = \App\Models\Article::latest()->get()->map(function ($a) {
+        $date = $a->published_at ?: $a->created_at;
         return [
             'id' => (string) $a->id,
-            'title' => $a->title,
             'slug' => $a->slug,
-            'category' => $a->category->name ?? 'Umum',
-            'publishedAt' => $a->published_at ? $a->published_at->format('d M Y') : $a->created_at->format('d M Y'),
-            'readTime' => $a->read_time ?? '5 menit baca',
-            'excerpt' => $a->excerpt,
-            'content' => $a->content,
-            'photoUrl' => $a->photo_url ?: '/images/piaud/Foto-Kegiatan-1.jpg',
-            'isFeatured' => (bool) $a->is_featured,
+            'title' => $a->title,
+            'publishedAt' => $date ? $date->locale('id')->translatedFormat('j F Y') : '',
+            'excerpt' => $a->excerpt ?: \Illuminate\Support\Str::limit(strip_tags((string) $a->content), 160),
+            'content' => $a->content ?: null,
+            'photoUrl' => $a->photo_url ?: null,
         ];
     });
-
-    $galleries = \App\Models\Gallery::with('category')->orderBy('order')->latest()->get()->map(function ($g) {
-        return [
-            'id' => $g->id,
-            'title' => $g->title,
-            'photoUrl' => $g->photo_url ?: '/images/piaud/Foto-Kegiatan-1.jpg',
-            'category' => $g->category->name ?? 'Praktikum APE',
-            'date' => $g->date ?? 'Oktober 2026',
-            'description' => $g->description ?? '',
-        ];
-    });
-
-    $quickLinks = \App\Models\QuickLink::where('is_active', true)->orderBy('order')->get()->map(function ($q) {
-        return [
-            'id' => $q->id,
-            'title' => $q->title,
-            'url' => $q->url,
-            'logoUrl' => $q->logo_url,
-            'showTitle' => (bool) $q->show_title,
-        ];
-    });
-
-    $homeSettings = \App\Models\SiteSetting::where('group', 'homepage')
-        ->pluck('value', 'key')
-        ->toArray();
 
     return Inertia::render('Welcome', [
         'dbLecturers' => $lecturers,
-        'dbArticles' => $articles,
-        'dbGalleries' => $galleries,
-        'dbQuickLinks' => $quickLinks,
-        'homeSettings' => $homeSettings,
+        'dbNews' => $news,
     ]);
 })->name('home');
 
@@ -76,31 +46,19 @@ Route::get('/profil', function () {
     return Inertia::render('Public/Profile');
 })->name('profile');
 
-Route::get('/sambutan-kaprodi', function () {
-    return Inertia::render('Public/SambutanKaprodi');
-})->name('sambutan.kaprodi');
-
-Route::get('/akademik', function () {
-    return Inertia::render('Public/Academic');
-})->name('academic');
-
-Route::get('/profil-lulusan', function () {
-    return Inertia::render('Public/GraduateProfile');
-})->name('graduate.profile');
-
-Route::get('/laboratorium-ape', function () {
-    return Inertia::render('Public/LaboratoriumApe');
-})->name('lab.ape');
+Route::get('/kurikulum', function () {
+    return Inertia::render('Public/Curriculum');
+})->name('curriculum');
 
 Route::get('/dosen', function () {
     $lecturers = \App\Models\Lecturer::where('is_active', true)->orderBy('order')->get()->map(function ($l) {
         return [
             'id' => $l->id,
             'name' => $l->name,
-            'nip' => $l->nip ?: ($l->nidn ?: '-'),
-            'role' => $l->role,
-            'expertise' => $l->expertise,
-            'photoUrl' => $l->photo_url ?: '/images/piaud/team-1.jpg',
+            'nidn' => $l->nidn ?: ($l->nip ?: null),
+            'role' => $l->role ?: null,
+            'expertise' => $l->expertise ?: null,
+            'photoUrl' => $l->photo_url ?: null,
         ];
     });
 
@@ -109,43 +67,41 @@ Route::get('/dosen', function () {
     ]);
 })->name('lecturers');
 
-Route::get('/artikel', function () {
-    $articles = \App\Models\Article::with('category')->latest()->get()->map(function ($a) {
+Route::get('/berita', function () {
+    $news = \App\Models\Article::latest()->get()->map(function ($a) {
+        $date = $a->published_at ?: $a->created_at;
         return [
             'id' => (string) $a->id,
-            'title' => $a->title,
             'slug' => $a->slug,
-            'category' => $a->category->name ?? 'Umum',
-            'publishedAt' => $a->published_at ? $a->published_at->format('d M Y') : $a->created_at->format('d M Y'),
-            'readTime' => $a->read_time ?? '5 menit baca',
-            'excerpt' => $a->excerpt,
-            'content' => $a->content,
-            'photoUrl' => $a->photo_url ?: '/images/piaud/Foto-Kegiatan-1.jpg',
-            'isFeatured' => (bool) $a->is_featured,
+            'title' => $a->title,
+            'publishedAt' => $date ? $date->locale('id')->translatedFormat('j F Y') : '',
+            'excerpt' => $a->excerpt ?: \Illuminate\Support\Str::limit(strip_tags((string) $a->content), 160),
+            'content' => $a->content ?: null,
+            'photoUrl' => $a->photo_url ?: null,
         ];
     });
 
-    return Inertia::render('Public/Articles', [
-        'dbArticles' => $articles,
+    return Inertia::render('Public/News', [
+        'dbNews' => $news,
     ]);
-})->name('articles');
+})->name('news');
 
-Route::get('/galeri', function () {
-    $galleries = \App\Models\Gallery::with('category')->orderBy('order')->latest()->get()->map(function ($g) {
-        return [
-            'id' => $g->id,
-            'title' => $g->title,
-            'photoUrl' => $g->photo_url ?: '/images/piaud/Foto-Kegiatan-1.jpg',
-            'category' => $g->category->name ?? 'Praktikum APE',
-            'date' => $g->date ?? 'Oktober 2026',
-            'description' => $g->description ?? '',
-        ];
-    });
+Route::get('/berita/{slug}', function (string $slug) {
+    $a = \App\Models\Article::where('slug', $slug)->firstOrFail();
+    $date = $a->published_at ?: $a->created_at;
 
-    return Inertia::render('Public/Gallery', [
-        'dbGalleries' => $galleries,
+    return Inertia::render('Public/NewsDetail', [
+        'article' => [
+            'id' => (string) $a->id,
+            'slug' => $a->slug,
+            'title' => $a->title,
+            'publishedAt' => $date ? $date->locale('id')->translatedFormat('j F Y') : '',
+            'excerpt' => $a->excerpt ?: \Illuminate\Support\Str::limit(strip_tags((string) $a->content), 160),
+            'content' => $a->content ?: null,
+            'photoUrl' => $a->photo_url ?: null,
+        ],
     ]);
-})->name('gallery');
+})->name('news.show');
 
 Route::get('/kontak', function () {
     return Inertia::render('Public/Contact');
