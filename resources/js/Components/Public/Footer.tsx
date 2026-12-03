@@ -1,10 +1,13 @@
 import React from 'react';
 import { Link, usePage } from '@inertiajs/react';
-import { createWhatsAppLink, normalizeWhatsAppNumber, siteData } from '@/data/site';
+import { createWhatsAppLink, NavItem, normalizeWhatsAppNumber, siteData } from '@/data/site';
 
 export const Footer: React.FC = () => {
     const { props } = usePage();
-    const siteSettings = (props as { siteSettings?: Record<string, string> }).siteSettings;
+    const { siteSettings, portalLinks: dbPortalLinks } = props as {
+        siteSettings?: Record<string, string>;
+        portalLinks?: NavItem[];
+    };
 
     const address = siteSettings?.campus_address || siteData.contact.address;
     const phone = siteSettings?.phone || siteData.contact.phone;
@@ -12,6 +15,7 @@ export const Footer: React.FC = () => {
     const officeHours = siteSettings?.office_hours || siteData.contact.officeHours;
     const waNumber = normalizeWhatsAppNumber(siteSettings?.whatsapp_number ?? siteData.contact.whatsappNumber);
     const waLink = createWhatsAppLink(siteData.contact.whatsappDefaultMessage, waNumber);
+    const portalLinks = (dbPortalLinks && dbPortalLinks.length > 0 ? dbPortalLinks : siteData.portalLinks) ?? [];
 
     return (
         <footer className="w-full bg-[var(--emerald-deep)] text-[var(--paper)] border-t border-[var(--emerald)]">
@@ -32,23 +36,47 @@ export const Footer: React.FC = () => {
                         )}
                     </div>
 
-                    {/* Kolom 2: Navigasi */}
-                    <div className="md:col-span-3 space-y-4 text-left">
-                        <h3 className="font-serif text-[1.125rem] font-semibold text-[var(--paper)]">
-                            Navigasi
-                        </h3>
-                        <ul className="space-y-2.5 text-[1rem]">
-                            {siteData.navigation.map((item) => (
-                                <li key={item.href}>
-                                    <Link
-                                        href={item.href}
-                                        className="text-[var(--paper)]/85 hover:text-[var(--paper)] border-b border-transparent hover:border-[var(--brass)] pb-0.5 transition-colors duration-200"
-                                    >
-                                        {item.label}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
+                    {/* Kolom 2: Navigasi & Portal */}
+                    <div className="md:col-span-3 space-y-6 text-left">
+                        <div className="space-y-4">
+                            <h3 className="font-serif text-[1.125rem] font-semibold text-[var(--paper)]">
+                                Navigasi
+                            </h3>
+                            <ul className="space-y-2.5 text-[1rem]">
+                                {siteData.navigation.map((item) => (
+                                    <li key={item.href}>
+                                        <Link
+                                            href={item.href}
+                                            className="text-[var(--paper)]/85 hover:text-[var(--paper)] border-b border-transparent hover:border-[var(--brass)] pb-0.5 transition-colors duration-200"
+                                        >
+                                            {item.label}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+
+                        {portalLinks.length > 0 && (
+                            <div className="space-y-4 pt-4 border-t border-[var(--paper)]/15">
+                                <h3 className="font-serif text-[1.125rem] font-semibold text-[var(--paper)]">
+                                    Portal
+                                </h3>
+                                <ul className="space-y-2.5 text-[1rem]">
+                                    {portalLinks.map((item) => (
+                                        <li key={item.label}>
+                                            <a
+                                                href={item.href}
+                                                target={item.href.startsWith('http') ? '_blank' : undefined}
+                                                rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                                                className="text-[var(--paper)]/85 hover:text-[var(--paper)] border-b border-transparent hover:border-[var(--brass)] pb-0.5 transition-colors duration-200"
+                                            >
+                                                {item.label}
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
                     </div>
 
                     {/* Kolom 3: Kontak */}

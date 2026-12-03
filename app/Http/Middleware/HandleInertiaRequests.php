@@ -36,12 +36,32 @@ class HandleInertiaRequests extends Middleware
             // Abaikan jika tabel site_settings belum dimigrasi
         }
 
+        $portalLinks = [];
+        try {
+            $portalLinks = \App\Models\QuickLink::where('is_active', true)
+                ->orderBy('order')
+                ->get(['title', 'url'])
+                ->filter(function ($q) {
+                    $haystack = strtolower($q->title . ' ' . $q->url);
+                    return !str_contains($haystack, 'piaud');
+                })
+                ->map(fn ($q) => [
+                    'label' => $q->title,
+                    'href' => $q->url,
+                ])
+                ->values()
+                ->all();
+        } catch (\Throwable $e) {
+            // Abaikan jika tabel quick_links belum dimigrasi
+        }
+
         return [
             ...parent::share($request),
             'auth' => [
                 'user' => $request->user(),
             ],
             'siteSettings' => $siteSettings,
+            'portalLinks' => $portalLinks,
         ];
     }
 }

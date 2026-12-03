@@ -81,6 +81,7 @@ export interface SiteData {
         registrationUrl: string | null;
     };
     navigation: NavItem[];
+    portalLinks: NavItem[] | null;
     hero: {
         title: string;
         subtitle: string;
@@ -170,6 +171,7 @@ export const siteData: SiteData = {
         { label: 'Berita', href: '/berita' },
         { label: 'Kontak', href: '/kontak' },
     ],
+    portalLinks: null,
     hero: {
         title: 'Program Studi IAT IAI Persis Bandung',
         subtitle: 'Mempelajari ulumul Qur’an, metodologi tafsir klasik dan kontemporer, serta pengkajian teks keislaman secara ilmiah.',
