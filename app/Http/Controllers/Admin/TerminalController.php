@@ -121,7 +121,7 @@ TXT;
             // 1. Eksekusi Perintah GIT / UPDATE (git pull, git status, git log, git:connect, dll)
             if (preg_match('/^git(\s+.*)?$/i', $rawCommand) || $command === 'git:connect' || $command === 'git:init' || $command === 'update') {
                 $gitDir = base_path('.git');
-                $repoUrl = 'https://github.com/zysrnh/PiaudV2_Project.git';
+                $repoUrl = 'https://github.com/zysrnh/IAT_Project.git';
 
                 // Cek apakah shell execution diizinkan di server hosting ini
                 $canUseShell = $this->canExecuteShell();
@@ -389,7 +389,7 @@ TXT;
      */
     private function pullFromGitHubZip(): string
     {
-        $repoZipUrl = 'https://github.com/zysrnh/PiaudV2_Project/archive/refs/heads/main.zip';
+        $repoZipUrl = 'https://github.com/zysrnh/IAT_Project/archive/refs/heads/main.zip';
         $tempDir = storage_path('app/temp_git_sync');
 
         if (!is_dir($tempDir)) {
@@ -450,8 +450,8 @@ TXT;
         $zip->close();
         @unlink($tempZip);
 
-        // Folder hasil ekstrak di GitHub biasanya bernama PiaudV2_Project-main
-        $extractedFolder = $extractPath . '/PiaudV2_Project-main';
+        // Folder hasil ekstrak di GitHub biasanya bernama IAT_Project-main
+        $extractedFolder = $extractPath . '/IAT_Project-main';
         if (!is_dir($extractedFolder)) {
             $dirs = glob($extractPath . '/*', GLOB_ONLYDIR);
             $extractedFolder = $dirs[0] ?? $extractPath;
