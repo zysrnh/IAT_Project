@@ -29,12 +29,19 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $siteSettings = [];
+        try {
+            $siteSettings = \App\Models\SiteSetting::pluck('value', 'key')->toArray();
+        } catch (\Throwable $e) {
+            // Abaikan jika tabel site_settings belum dimigrasi
+        }
+
         return [
             ...parent::share($request),
             'auth' => [
                 'user' => $request->user(),
             ],
-            'siteSettings' => \App\Models\SiteSetting::pluck('value', 'key')->toArray(),
+            'siteSettings' => $siteSettings,
         ];
     }
 }
