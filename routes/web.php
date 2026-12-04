@@ -43,11 +43,41 @@ Route::get('/', function () {
 })->name('home');
 
 Route::get('/profil', function () {
-    return Inertia::render('Public/Profile');
+    $pages = \App\Models\Page::where('is_published', true)
+        ->get()
+        ->filter(function ($p) {
+            $text = strtolower($p->title . ' ' . $p->content);
+            return !str_contains($text, 'piaud') && !str_contains($text, 'paud') && !str_contains($text, 'anak usia dini');
+        })
+        ->mapWithKeys(fn ($p) => [
+            $p->slug => [
+                'title' => $p->title,
+                'content' => $p->content,
+            ],
+        ]);
+
+    return Inertia::render('Public/Profile', [
+        'dbPages' => $pages,
+    ]);
 })->name('profile');
 
 Route::get('/kurikulum', function () {
-    return Inertia::render('Public/Curriculum');
+    $pages = \App\Models\Page::where('is_published', true)
+        ->get()
+        ->filter(function ($p) {
+            $text = strtolower($p->title . ' ' . $p->content);
+            return !str_contains($text, 'piaud') && !str_contains($text, 'paud') && !str_contains($text, 'anak usia dini');
+        })
+        ->mapWithKeys(fn ($p) => [
+            $p->slug => [
+                'title' => $p->title,
+                'content' => $p->content,
+            ],
+        ]);
+
+    return Inertia::render('Public/Curriculum', [
+        'dbPages' => $pages,
+    ]);
 })->name('curriculum');
 
 Route::get('/dosen', function () {

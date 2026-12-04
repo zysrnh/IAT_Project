@@ -7,11 +7,22 @@ import { SectionHeading } from '@/Components/Public/SectionHeading';
 import { Tabs, TabItem } from '@/Components/Public/Tabs';
 import { createWhatsAppLink, siteData } from '@/data/site';
 
-export default function Curriculum() {
+interface PageEntry {
+    title: string;
+    content: string;
+}
+
+interface CurriculumProps {
+    dbPages?: Record<string, PageEntry>;
+}
+
+export default function Curriculum({ dbPages }: CurriculumProps) {
     const { props } = usePage();
     const siteSettings = (props as { siteSettings?: Record<string, string> }).siteSettings;
 
     const { title, summary, semesters, graduateProfiles } = siteData.curriculum;
+    const dbCurriculum = dbPages?.['kurikulum'] ?? null;
+    const dbGraduate = dbPages?.['profil-lulusan'] ?? null;
 
     const summaryParts: string[] = [];
     if (summary.totalCredits !== null) summaryParts.push(`${summary.totalCredits} SKS`);
@@ -54,27 +65,41 @@ export default function Curriculum() {
             </section>
 
             {/* Tab Semester & Tabel Mata Kuliah */}
-            {tabItems.length > 0 && (
-                <section className="bg-[var(--surface)] section-editorial border-b border-[var(--line)]">
+            {(tabItems.length > 0 || dbCurriculum) && (
+                <section id="mata-kuliah" className="bg-[var(--surface)] section-editorial border-b border-[var(--line)]">
                     <div className="container-editorial text-left">
                         <SectionHeading title="Mata kuliah" className="mb-8" />
-                        <Tabs items={tabItems} />
+                        {tabItems.length > 0 ? (
+                            <Tabs items={tabItems} />
+                        ) : dbCurriculum ? (
+                            <div
+                                className="space-y-4 max-w-[68ch] text-[var(--ink)] leading-[1.7]"
+                                dangerouslySetInnerHTML={{ __html: dbCurriculum.content }}
+                            />
+                        ) : null}
                     </div>
                 </section>
             )}
 
             {/* Profil Lulusan */}
-            {graduateProfiles && graduateProfiles.length > 0 && (
-                <section className="bg-[var(--paper)] section-editorial border-b border-[var(--line)]">
+            {((graduateProfiles && graduateProfiles.length > 0) || dbGraduate) && (
+                <section id="profil-lulusan" className="bg-[var(--paper)] section-editorial border-b border-[var(--line)]">
                     <div className="container-editorial text-left">
                         <SectionHeading title="Profil lulusan" />
-                        <ul className="mt-8 border-t border-[var(--line)] divide-y divide-[var(--line)] max-w-[68ch]">
-                            {graduateProfiles.map((profileItem, idx) => (
-                                <li key={idx} className="py-4 text-[var(--ink)] leading-[1.7]">
-                                    {profileItem}
-                                </li>
-                            ))}
-                        </ul>
+                        {graduateProfiles && graduateProfiles.length > 0 ? (
+                            <ul className="mt-8 border-t border-[var(--line)] divide-y divide-[var(--line)] max-w-[68ch]">
+                                {graduateProfiles.map((profileItem, idx) => (
+                                    <li key={idx} className="py-4 text-[var(--ink)] leading-[1.7]">
+                                        {profileItem}
+                                    </li>
+                                ))}
+                            </ul>
+                        ) : dbGraduate ? (
+                            <div
+                                className="mt-8 space-y-4 max-w-[68ch] text-[var(--ink)] leading-[1.7]"
+                                dangerouslySetInnerHTML={{ __html: dbGraduate.content }}
+                            />
+                        ) : null}
                     </div>
                 </section>
             )}

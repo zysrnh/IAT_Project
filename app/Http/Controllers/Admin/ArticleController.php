@@ -35,7 +35,7 @@ class ArticleController extends Controller
             'content' => 'required|string',
             'read_time' => 'nullable|string|max:50',
             'is_featured' => 'nullable|boolean',
-            'photo' => 'nullable|image|max:2048',
+            'photo' => MediaStorage::imageValidationRule(false, 5120),
         ]);
 
         $validated['slug'] = Str::slug($validated['title']) . '-' . Str::random(5);
@@ -67,7 +67,7 @@ class ArticleController extends Controller
             'content' => 'required|string',
             'read_time' => 'nullable|string|max:50',
             'is_featured' => 'nullable|boolean',
-            'photo' => 'nullable|image|max:2048',
+            'photo' => MediaStorage::imageValidationRule(false, 5120),
         ]);
 
         $validated['is_featured'] = $request->has('is_featured');

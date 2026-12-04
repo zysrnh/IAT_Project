@@ -8,9 +8,15 @@
  * - Bagian UI yang datanya null tidak dirender.
  */
 
+export interface SubNavItem {
+    label: string;
+    href: string;
+}
+
 export interface NavItem {
     label: string;
     href: string;
+    submenu?: SubNavItem[];
 }
 
 export interface PhotoData {
@@ -165,8 +171,24 @@ export const siteData: SiteData = {
     },
     navigation: [
         { label: 'Beranda', href: '/' },
-        { label: 'Profil', href: '/profil' },
-        { label: 'Kurikulum', href: '/kurikulum' },
+        {
+            label: 'Profil',
+            href: '/profil',
+            submenu: [
+                { label: 'Mengenal IAT', href: '/profil' },
+                { label: 'Sambutan ketua prodi', href: '/profil#sambutan' },
+                { label: 'Visi dan misi', href: '/profil#visi-misi' },
+                { label: 'Legalitas dan akreditasi', href: '/profil#legalitas' },
+            ],
+        },
+        {
+            label: 'Kurikulum',
+            href: '/kurikulum',
+            submenu: [
+                { label: 'Mata kuliah', href: '/kurikulum#mata-kuliah' },
+                { label: 'Profil lulusan', href: '/kurikulum#profil-lulusan' },
+            ],
+        },
         { label: 'Dosen', href: '/dosen' },
         { label: 'Berita', href: '/berita' },
         { label: 'Kontak', href: '/kontak' },

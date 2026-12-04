@@ -23,7 +23,7 @@ class QuickLinkController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'url' => 'required|url|max:500',
-            'logo' => 'nullable|image|max:2048',
+            'logo' => MediaStorage::imageValidationRule(false, 2048),
             'logo_url' => 'nullable|string|max:500',
             'order' => 'nullable|integer',
             'show_title' => 'nullable|boolean',
@@ -55,7 +55,7 @@ class QuickLinkController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'url' => 'required|url|max:500',
-            'logo' => 'nullable|image|max:2048',
+            'logo' => MediaStorage::imageValidationRule(false, 2048),
             'logo_url' => 'nullable|string|max:500',
             'order' => 'nullable|integer',
             'show_title' => 'nullable|boolean',

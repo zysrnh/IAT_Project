@@ -6,11 +6,29 @@ import { Figure } from '@/Components/Public/Figure';
 import { SectionHeading } from '@/Components/Public/SectionHeading';
 import { siteData } from '@/data/site';
 
-export default function Profile() {
+interface PageEntry {
+    title: string;
+    content: string;
+}
+
+interface ProfileProps {
+    dbPages?: Record<string, PageEntry>;
+}
+
+export default function Profile({ dbPages }: ProfileProps) {
     const { headOfProgram, vision, mission, legalities, title, intro } = siteData.profile;
-    const hasSpeech = Boolean(headOfProgram.name || headOfProgram.quote || (headOfProgram.speech && headOfProgram.speech.length > 0));
+    const dbSpeech = dbPages?.['sambutan-kaprodi'] ?? null;
+    const dbVisionMission = dbPages?.['visi-misi'] ?? null;
+
+    const hasSpeech = Boolean(
+        dbSpeech ||
+        headOfProgram.name ||
+        headOfProgram.quote ||
+        (headOfProgram.speech && headOfProgram.speech.length > 0)
+    );
     const hasVision = Boolean(vision);
     const hasMission = Boolean(mission && mission.length > 0);
+    const hasVisionOrMission = Boolean(dbVisionMission || hasVision || hasMission);
     const hasLegalities = Boolean(legalities && legalities.length > 0);
 
     return (
@@ -38,7 +56,7 @@ export default function Profile() {
 
             {/* Sambutan Ketua Prodi */}
             {hasSpeech && (
-                <section className="bg-[var(--surface)] section-editorial border-b border-[var(--line)]">
+                <section id="sambutan" className="bg-[var(--surface)] section-editorial border-b border-[var(--line)]">
                     <div className="container-editorial">
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
                             {headOfProgram.photoUrl && (
@@ -57,7 +75,7 @@ export default function Profile() {
                             )}
 
                             <div className={headOfProgram.photoUrl ? 'lg:col-span-7 text-left' : 'lg:col-span-9 text-left'}>
-                                <SectionHeading title="Sambutan ketua program studi" />
+                                <SectionHeading title={dbSpeech?.title || 'Sambutan ketua program studi'} />
 
                                 {headOfProgram.quote && (
                                     <blockquote className="mt-6 pl-6 border-l-2 border-[var(--brass)] font-serif text-[1.375rem] leading-[1.45] text-[var(--emerald)] max-w-[54ch]">
@@ -65,13 +83,18 @@ export default function Profile() {
                                     </blockquote>
                                 )}
 
-                                {headOfProgram.speech && headOfProgram.speech.length > 0 && (
+                                {headOfProgram.speech && headOfProgram.speech.length > 0 ? (
                                     <div className="mt-6 space-y-4 max-w-[68ch] text-[var(--ink)] leading-[1.7]">
                                         {headOfProgram.speech.map((paragraph, idx) => (
                                             <p key={idx}>{paragraph}</p>
                                         ))}
                                     </div>
-                                )}
+                                ) : dbSpeech ? (
+                                    <div
+                                        className="mt-6 space-y-4 max-w-[68ch] text-[var(--ink)] leading-[1.7]"
+                                        dangerouslySetInnerHTML={{ __html: dbSpeech.content }}
+                                    />
+                                ) : null}
                             </div>
                         </div>
                     </div>
@@ -79,8 +102,8 @@ export default function Profile() {
             )}
 
             {/* Visi & Misi */}
-            {(hasVision || hasMission) && (
-                <section className="bg-[var(--paper)] section-editorial border-b border-[var(--line)]">
+            {hasVisionOrMission && (
+                <section id="visi-misi" className="bg-[var(--paper)] section-editorial border-b border-[var(--line)]">
                     <div className="container-editorial space-y-16 text-left">
                         {hasVision && (
                             <div>
@@ -103,13 +126,23 @@ export default function Profile() {
                                 </ol>
                             </div>
                         )}
+
+                        {!hasVision && !hasMission && dbVisionMission && (
+                            <div>
+                                <SectionHeading title={dbVisionMission.title || 'Visi dan misi'} />
+                                <div
+                                    className="mt-6 space-y-4 max-w-[68ch] text-[var(--ink)] leading-[1.7]"
+                                    dangerouslySetInnerHTML={{ __html: dbVisionMission.content }}
+                                />
+                            </div>
+                        )}
                     </div>
                 </section>
             )}
 
             {/* Legalitas & Akreditasi (Tabel Dua Kolom Polos) */}
             {hasLegalities && legalities && (
-                <section className="bg-[var(--surface)] section-editorial border-b border-[var(--line)]">
+                <section id="legalitas" className="bg-[var(--surface)] section-editorial border-b border-[var(--line)]">
                     <div className="container-editorial text-left">
                         <SectionHeading title="Legalitas dan akreditasi" />
                         <div className="mt-8 max-w-[760px] overflow-x-auto">

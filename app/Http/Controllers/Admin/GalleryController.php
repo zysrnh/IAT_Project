@@ -25,7 +25,7 @@ class GalleryController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'gallery_category_id' => 'nullable|exists:gallery_categories,id',
-            'photo' => 'required|image|max:3072',
+            'photo' => MediaStorage::imageValidationRule(true, 5120),
             'date' => 'nullable|string|max:100',
             'description' => 'nullable|string',
             'order' => 'nullable|integer',
@@ -59,7 +59,7 @@ class GalleryController extends Controller
             'subtitle' => 'nullable|string|max:255',
             'link_url' => 'nullable|string|max:255',
             'button_text' => 'nullable|string|max:50',
-            'photo' => 'required|image|max:4096',
+            'photo' => MediaStorage::imageValidationRule(true, 5120),
             'order' => 'nullable|integer',
             'is_active' => 'nullable|boolean',
         ]);

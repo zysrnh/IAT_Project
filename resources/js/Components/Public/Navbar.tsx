@@ -9,7 +9,9 @@ export const Navbar: React.FC = () => {
 
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileOpen, setIsMobileOpen] = useState(false);
+    const [openMobileSub, setOpenMobileSub] = useState<string | null>(null);
     const [hoveredHref, setHoveredHref] = useState<string | null>(null);
+    const [openDropdown, setOpenDropdown] = useState<string | null>(null);
     const [indicator, setIndicator] = useState<{ left: number; width: number; visible: boolean }>({
         left: 0,
         width: 0,
@@ -20,8 +22,9 @@ export const Navbar: React.FC = () => {
     const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
     const isActive = (href: string) => {
-        if (href === '/') return url === '/';
-        return url === href || url.startsWith(href + '/');
+        const cleanUrl = url.split('#')[0];
+        if (href === '/') return cleanUrl === '/';
+        return cleanUrl === href || cleanUrl.startsWith(href + '/');
     };
 
     const activeHref = siteData.navigation.find((item) => isActive(item.href))?.href ?? null;
@@ -53,6 +56,7 @@ export const Navbar: React.FC = () => {
 
     useEffect(() => {
         setIsMobileOpen(false);
+        setOpenDropdown(null);
     }, [url]);
 
     const waLink = createWhatsAppLink(
@@ -93,26 +97,69 @@ export const Navbar: React.FC = () => {
                         ref={navRef}
                         aria-label="Navigasi utama"
                         className="relative flex items-center gap-7"
-                        onMouseLeave={() => setHoveredHref(null)}
+                        onMouseLeave={() => {
+                            setHoveredHref(null);
+                            setOpenDropdown(null);
+                        }}
                     >
                         {siteData.navigation.map((item) => {
                             const active = isActive(item.href);
+                            const hasSubmenu = Boolean(item.submenu && item.submenu.length > 0);
+                            const isSubOpen = openDropdown === item.href;
+
                             return (
-                                <Link
+                                <div
                                     key={item.href}
-                                    href={item.href}
-                                    ref={(el) => {
-                                        linkRefs.current[item.href] = el as HTMLAnchorElement | null;
+                                    className="relative"
+                                    onMouseEnter={() => {
+                                        setHoveredHref(item.href);
+                                        setOpenDropdown(hasSubmenu ? item.href : null);
                                     }}
-                                    onMouseEnter={() => setHoveredHref(item.href)}
-                                    className={`py-2 text-[1rem] font-medium transition-colors duration-150 ${
-                                        active
-                                            ? 'text-[var(--emerald)]'
-                                            : 'text-[var(--ink)] hover:text-[var(--emerald)]'
-                                    }`}
                                 >
-                                    {item.label}
-                                </Link>
+                                    <Link
+                                        href={item.href}
+                                        ref={(el) => {
+                                            linkRefs.current[item.href] = el as HTMLAnchorElement | null;
+                                        }}
+                                        className={`inline-flex items-center gap-1.5 py-2 text-[1rem] font-medium transition-colors duration-150 ${
+                                            active
+                                                ? 'text-[var(--emerald)]'
+                                                : 'text-[var(--ink)] hover:text-[var(--emerald)]'
+                                        }`}
+                                    >
+                                        <span>{item.label}</span>
+                                        {hasSubmenu && (
+                                            <svg
+                                                className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                                                    isSubOpen ? 'rotate-180' : ''
+                                                }`}
+                                                fill="none"
+                                                viewBox="0 0 24 24"
+                                                stroke="currentColor"
+                                                strokeWidth={1.5}
+                                            >
+                                                <path strokeLinecap="round" strokeLinejoin="round" d="m6 9 6 6 6-6" />
+                                            </svg>
+                                        )}
+                                    </Link>
+
+                                    {hasSubmenu && isSubOpen && item.submenu && (
+                                        <div className="absolute left-0 top-full pt-2 z-50 min-w-[230px]">
+                                            <div className="bg-[var(--paper)] border border-[var(--line)] py-2">
+                                                {item.submenu.map((sub) => (
+                                                    <Link
+                                                        key={sub.href}
+                                                        href={sub.href}
+                                                        onClick={() => setOpenDropdown(null)}
+                                                        className="block px-4 py-2.5 text-[0.9375rem] text-[var(--ink)] hover:text-[var(--emerald)] hover:bg-[var(--surface)] transition-colors duration-150"
+                                                    >
+                                                        {sub.label}
+                                                    </Link>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
                             );
                         })}
 
@@ -162,19 +209,63 @@ export const Navbar: React.FC = () => {
                     <nav aria-label="Navigasi mobile" className="container-editorial py-8 flex flex-col">
                         {siteData.navigation.map((item, idx) => {
                             const active = isActive(item.href);
+                            const hasSubmenu = Boolean(item.submenu && item.submenu.length > 0);
+                            const isSubExpanded = openMobileSub === item.href;
+
                             return (
-                                <Link
+                                <div
                                     key={item.href}
-                                    href={item.href}
                                     style={{ animationDelay: `${idx * 45}ms` }}
-                                    className={`mobile-menu-item py-4 border-b border-[var(--line)] font-serif text-[1.375rem] font-semibold ${
-                                        active ? 'text-[var(--emerald)]' : 'text-[var(--ink)]'
-                                    }`}
+                                    className="mobile-menu-item border-b border-[var(--line)]"
                                 >
-                                    <span className={active ? 'border-b-2 border-[var(--brass)] pb-1' : ''}>
-                                        {item.label}
-                                    </span>
-                                </Link>
+                                    <div className="flex items-center justify-between">
+                                        <Link
+                                            href={item.href}
+                                            className={`py-4 font-serif text-[1.375rem] font-semibold flex-1 ${
+                                                active ? 'text-[var(--emerald)]' : 'text-[var(--ink)]'
+                                            }`}
+                                        >
+                                            <span className={active ? 'border-b-2 border-[var(--brass)] pb-1' : ''}>
+                                                {item.label}
+                                            </span>
+                                        </Link>
+
+                                        {hasSubmenu && (
+                                            <button
+                                                type="button"
+                                                aria-label={`Buka submenu ${item.label}`}
+                                                onClick={() => setOpenMobileSub(isSubExpanded ? null : item.href)}
+                                                className="p-3 text-[var(--emerald)] cursor-pointer"
+                                            >
+                                                <svg
+                                                    className={`w-4 h-4 transition-transform duration-150 ${
+                                                        isSubExpanded ? 'rotate-180' : ''
+                                                    }`}
+                                                    fill="none"
+                                                    viewBox="0 0 24 24"
+                                                    stroke="currentColor"
+                                                    strokeWidth={1.5}
+                                                >
+                                                    <path strokeLinecap="round" strokeLinejoin="round" d="m6 9 6 6 6-6" />
+                                                </svg>
+                                            </button>
+                                        )}
+                                    </div>
+
+                                    {hasSubmenu && isSubExpanded && item.submenu && (
+                                        <div className="pb-4 pl-4 space-y-2 border-l border-[var(--line)] ml-1 mb-2">
+                                            {item.submenu.map((sub) => (
+                                                <Link
+                                                    key={sub.href}
+                                                    href={sub.href}
+                                                    className="block py-1.5 text-[1rem] text-[var(--muted)] hover:text-[var(--emerald)]"
+                                                >
+                                                    {sub.label}
+                                                </Link>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
                             );
                         })}
 

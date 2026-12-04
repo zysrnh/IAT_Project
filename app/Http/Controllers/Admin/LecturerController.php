@@ -30,7 +30,7 @@ class LecturerController extends Controller
             'expertise' => 'nullable|string|max:255',
             'order' => 'nullable|integer',
             'is_active' => 'nullable|boolean',
-            'photo' => 'nullable|image|max:5120',
+            'photo' => MediaStorage::imageValidationRule(false, 5120),
         ]);
 
         if ($request->hasFile('photo')) {
@@ -61,7 +61,7 @@ class LecturerController extends Controller
             'expertise' => 'nullable|string|max:255',
             'order' => 'nullable|integer',
             'is_active' => 'nullable|boolean',
-            'photo' => 'nullable|image|max:5120',
+            'photo' => MediaStorage::imageValidationRule(false, 5120),
         ]);
 
         if ($request->hasFile('photo')) {

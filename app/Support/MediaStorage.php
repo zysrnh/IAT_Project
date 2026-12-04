@@ -10,13 +10,36 @@ use Illuminate\Support\Str;
 class MediaStorage
 {
     /**
+     * Aturan validasi gambar berbasis ekstensi agar tidak crash saat ekstensi php_fileinfo nonaktif.
+     */
+    public static function imageValidationRule(bool $required = false, int $maxKb = 5120): array
+    {
+        return [
+            $required ? 'required' : 'nullable',
+            'file',
+            "max:{$maxKb}",
+            function (string $attribute, mixed $value, \Closure $fail) {
+                if (!$value instanceof UploadedFile) {
+                    return;
+                }
+                $ext = strtolower($value->getClientOriginalExtension() ?: pathinfo($value->getClientOriginalName(), PATHINFO_EXTENSION));
+                $allowed = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg'];
+                if (!in_array($ext, $allowed, true)) {
+                    $fail('Berkas harus berupa gambar dengan format JPG, JPEG, PNG, WebP, GIF, atau SVG.');
+                }
+            },
+        ];
+    }
+
+    /**
      * Simpan file upload ke folder publik /media/{folder} tanpa bergantung pada symlink storage.
      */
     public static function store(UploadedFile $file, string $folder): string
     {
         $folder = trim($folder, '/\\');
-        $extension = $file->getClientOriginalExtension() ?: ($file->guessExtension() ?: 'jpg');
-        $filename = Str::random(40) . '.' . strtolower($extension);
+        $rawExt = $file->getClientOriginalExtension() ?: pathinfo($file->getClientOriginalName(), PATHINFO_EXTENSION);
+        $extension = strtolower($rawExt ?: 'jpg');
+        $filename = Str::random(40) . '.' . $extension;
 
         $publicDir = public_path('media' . DIRECTORY_SEPARATOR . $folder);
         if (!File::isDirectory($publicDir)) {
