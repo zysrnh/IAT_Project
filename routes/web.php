@@ -42,8 +42,8 @@ Route::get('/', function () {
     ]);
 })->name('home');
 
-Route::get('/profil', function () {
-    $pages = \App\Models\Page::where('is_published', true)
+$loadCleanPages = function () {
+    return \App\Models\Page::where('is_published', true)
         ->get()
         ->filter(function ($p) {
             $text = strtolower($p->title . ' ' . $p->content);
@@ -55,30 +55,40 @@ Route::get('/profil', function () {
                 'content' => $p->content,
             ],
         ]);
+};
 
+Route::get('/profil', function () use ($loadCleanPages) {
     return Inertia::render('Public/Profile', [
-        'dbPages' => $pages,
+        'dbPages' => $loadCleanPages(),
     ]);
 })->name('profile');
 
-Route::get('/kurikulum', function () {
-    $pages = \App\Models\Page::where('is_published', true)
-        ->get()
-        ->filter(function ($p) {
-            $text = strtolower($p->title . ' ' . $p->content);
-            return !str_contains($text, 'piaud') && !str_contains($text, 'paud') && !str_contains($text, 'anak usia dini');
-        })
-        ->mapWithKeys(fn ($p) => [
-            $p->slug => [
-                'title' => $p->title,
-                'content' => $p->content,
-            ],
-        ]);
+Route::get('/sambutan-kaprodi', function () use ($loadCleanPages) {
+    $pages = $loadCleanPages();
+    return Inertia::render('Public/SambutanKaprodi', [
+        'dbPage' => $pages['sambutan-kaprodi'] ?? null,
+    ]);
+})->name('sambutan.kaprodi');
 
+Route::get('/visi-misi', function () use ($loadCleanPages) {
+    $pages = $loadCleanPages();
+    return Inertia::render('Public/VisionMission', [
+        'dbPage' => $pages['visi-misi'] ?? null,
+    ]);
+})->name('vision.mission');
+
+Route::get('/kurikulum', function () use ($loadCleanPages) {
     return Inertia::render('Public/Curriculum', [
-        'dbPages' => $pages,
+        'dbPages' => $loadCleanPages(),
     ]);
 })->name('curriculum');
+
+Route::get('/profil-lulusan', function () use ($loadCleanPages) {
+    $pages = $loadCleanPages();
+    return Inertia::render('Public/GraduateProfile', [
+        'dbPage' => $pages['profil-lulusan'] ?? null,
+    ]);
+})->name('graduate.profile');
 
 Route::get('/dosen', function () {
     $lecturers = \App\Models\Lecturer::where('is_active', true)->orderBy('order')->get()->map(function ($l) {

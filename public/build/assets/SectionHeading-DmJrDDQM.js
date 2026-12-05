@@ -1,1 +1,0 @@
-import{c as e,t}from"./app-D_bsnPvR.js";e();var n=t(),r=({title:e,description:t,className:r=``})=>(0,n.jsxs)(`div`,{className:`text-left max-w-[68ch] ${r}`.trim(),children:[(0,n.jsx)(`h2`,{children:e}),t&&(0,n.jsx)(`p`,{className:`mt-3 text-[var(--muted)] text-[1.0625rem] leading-[1.7]`,children:t})]});export{r as t};

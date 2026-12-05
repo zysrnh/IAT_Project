@@ -176,17 +176,16 @@ export const siteData: SiteData = {
             href: '/profil',
             submenu: [
                 { label: 'Mengenal IAT', href: '/profil' },
-                { label: 'Sambutan ketua prodi', href: '/profil#sambutan' },
-                { label: 'Visi dan misi', href: '/profil#visi-misi' },
-                { label: 'Legalitas dan akreditasi', href: '/profil#legalitas' },
+                { label: 'Sambutan ketua prodi', href: '/sambutan-kaprodi' },
+                { label: 'Visi dan misi', href: '/visi-misi' },
             ],
         },
         {
             label: 'Kurikulum',
             href: '/kurikulum',
             submenu: [
-                { label: 'Mata kuliah', href: '/kurikulum#mata-kuliah' },
-                { label: 'Profil lulusan', href: '/kurikulum#profil-lulusan' },
+                { label: 'Mata kuliah', href: '/kurikulum' },
+                { label: 'Profil lulusan', href: '/profil-lulusan' },
             ],
         },
         { label: 'Dosen', href: '/dosen' },
