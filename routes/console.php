@@ -7,7 +7,7 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-Artisan::command('piaud:admin {email=dev@piaud.iaipibandung.ac.id} {password=admin123} {--role=dev}', function ($email, $password) {
+Artisan::command('iat:admin {email=dev@iat.iaipibandung.ac.id} {password=admin123} {--role=dev}', function ($email, $password) {
     $role = $this->option('role');
     $user = \App\Models\User::updateOrCreate(
         ['email' => $email],
@@ -19,11 +19,11 @@ Artisan::command('piaud:admin {email=dev@piaud.iaipibandung.ac.id} {password=adm
     );
 
     $this->info("========================================");
-    $this->info(" ✅ Akun PIAUD Berhasil Dibuat / Di-reset!");
+    $this->info(" ✅ Akun IAT Berhasil Dibuat / Di-reset!");
     $this->info("========================================");
     $this->line(" Email    : {$user->email}");
     $this->line(" Password : {$password}");
     $this->line(" Role     : {$user->role}");
     $this->info("========================================");
-})->purpose('Buat atau reset akun admin & developer PIAUD secara instan');
+})->purpose('Buat atau reset akun admin & developer IAT secara instan');
 

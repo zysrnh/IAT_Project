@@ -49,7 +49,7 @@
                         } else {
                             $waPhone = $rawPhone;
                         }
-                        $replyText = rawurlencode("Halo {$item->name}, terima kasih telah menghubungi Program Studi S1 PIAUD IAI Persis Bandung. Terkait pesan/konsultasi Anda mengenai: {$item->interest}...");
+                        $replyText = rawurlencode("Halo {$item->name}, terima kasih telah menghubungi Program Studi S1 IAT IAI Persis Bandung. Terkait pesan/konsultasi Anda mengenai: {$item->interest}...");
                     @endphp
                     <div class="p-5 hover:bg-[#FAF6EC]/40 transition-colors {{ $item->status === 'unread' ? 'bg-[#FAF6EC]/30' : '' }}">
                         <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">

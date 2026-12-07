@@ -236,7 +236,7 @@
 
             <div>
                 <label class="block text-xs font-bold text-[#1B2A2F] mb-1">Alamat Email Login <span class="text-red-500">*</span></label>
-                <input type="email" name="email" required placeholder="nama@piaud.iaipibandung.ac.id" class="neu-input w-full px-3 py-2 text-xs">
+                <input type="email" name="email" required placeholder="nama@iat.iaipibandung.ac.id" class="neu-input w-full px-3 py-2 text-xs">
             </div>
 
             <div>

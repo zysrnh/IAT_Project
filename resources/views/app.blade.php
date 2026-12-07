@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title inertia>{{ config('app.name', 'Program Studi IAT — IAI Persis Bandung') }}</title>
+        <title inertia>{{ str_contains(config('app.name', ''), 'PIAUD') ? 'Program Studi IAT — IAI Persis Bandung' : config('app.name', 'Program Studi IAT — IAI Persis Bandung') }}</title>
 
         <!-- Favicon -->
         <link rel="icon" type="image/png" href="{{ asset('images/logo_kampus.png') }}?v=2">

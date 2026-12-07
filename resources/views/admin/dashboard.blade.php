@@ -2,7 +2,7 @@
 
 @section('title', 'Dashboard Overview')
 @section('header', 'Dashboard Overview')
-@section('subheader', 'Statistik dan ringkasan pengelolaan konten portal S1 PIAUD IAI Persis Bandung')
+@section('subheader', 'Statistik dan ringkasan pengelolaan konten portal S1 IAT IAI Persis Bandung')
 
 @section('content')
 <div class="space-y-8">
@@ -35,7 +35,7 @@
                 <div class="space-y-1">
                     <p class="text-[11px] font-bold text-[#5C6B73] uppercase tracking-wider">Artikel &amp; Berita</p>
                     <h3 class="font-serif text-3xl font-bold text-[#C2613A] tracking-tight">{{ $totalArticles ?? 0 }}</h3>
-                    <span class="text-[11px] text-[#5C6B73]">Khazanah &amp; Parenting</span>
+                    <span class="text-[11px] text-[#5C6B73]">Kajian Qur'ani &amp; Tafsir</span>
                 </div>
                 <div class="w-12 h-12 rounded-xl bg-[#FAF6EC] border border-[#E3DAC7] flex items-center justify-center text-[#C2613A] text-xl group-hover:scale-110 group-hover:bg-[#C2613A] group-hover:text-white transition-all duration-300 shadow-sm">
                     <i class="fa-solid fa-newspaper"></i>
@@ -174,7 +174,7 @@
                 <div class="p-4 space-y-2.5 text-xs bg-[#FAF6EC] rounded-xl border border-[#E3DAC7]/80">
                     <div class="flex justify-between border-b border-[#E3DAC7]/60 pb-1.5">
                         <span class="text-[#5C6B73]">Program Studi</span>
-                        <span class="font-bold text-[#1B2A2F]">S1 PIAUD</span>
+                        <span class="font-bold text-[#1B2A2F]">S1 IAT</span>
                     </div>
                     <div class="flex justify-between border-b border-[#E3DAC7]/60 pb-1.5">
                         <span class="text-[#5C6B73]">Fakultas</span>

@@ -91,7 +91,7 @@
                     <label class="block text-xs font-bold text-[#1B2A2F] mb-1.5">Bidang Kepakaran / Keahlian Khusus</label>
                     <textarea name="expertise" rows="2" 
                               class="neu-input w-full px-3.5 py-2.5 text-xs text-[#1B2A2F]" 
-                              placeholder="Contoh: Manajemen PAUD & Pengembangan Kurikulum RA Berbasis Fitrah">{{ old('expertise', $lecturer->expertise) }}</textarea>
+                              placeholder="Contoh: Ulumul Qur'an &amp; Metodologi Tafsir Kontemporer">{{ old('expertise', $lecturer->expertise) }}</textarea>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">

@@ -2,7 +2,7 @@
 
 @section('title', $article->exists ? 'Edit Artikel' : 'Tulis Artikel Baru')
 @section('header', $article->exists ? 'Edit Konten Artikel' : 'Tulis Artikel Baru')
-@section('subheader', $article->exists ? 'Perbarui naskah atau media artikel' : 'Terbitkan publikasi baru ke situs PIAUD')
+@section('subheader', $article->exists ? 'Perbarui naskah atau media artikel' : 'Terbitkan publikasi baru ke situs IAT')
 
 @section('content')
 <div class="max-w-4xl mx-auto space-y-6">

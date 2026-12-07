@@ -126,7 +126,7 @@
 
                     <div>
                         <label class="block text-xs font-bold text-[#1B2A2F] mb-1">Subjudul / Deskripsi Pendek</label>
-                        <input type="text" name="subtitle" class="neu-input w-full px-3 py-2 text-xs text-[#1B2A2F]" placeholder="Contoh: Kuliah S1 PIAUD Berkualitas & Berakhlak Qur'ani">
+                        <input type="text" name="subtitle" class="neu-input w-full px-3 py-2 text-xs text-[#1B2A2F]" placeholder="Contoh: Kuliah S1 IAT Berkualitas &amp; Berakhlak Qur'ani">
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">

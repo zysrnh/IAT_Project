@@ -401,7 +401,7 @@ TXT;
         // 1. Download berkas zip dari GitHub
         $content = null;
         try {
-            $resp = Http::timeout(120)->withHeaders(['User-Agent' => 'PIAUD-Campus-Updater'])->get($repoZipUrl);
+            $resp = Http::timeout(120)->withHeaders(['User-Agent' => 'IAT-Campus-Updater'])->get($repoZipUrl);
             if ($resp->successful()) {
                 $content = $resp->body();
             }
@@ -412,7 +412,7 @@ TXT;
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
             curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
             curl_setopt($ch, CURLOPT_TIMEOUT, 120);
-            curl_setopt($ch, CURLOPT_USERAGENT, 'PIAUD-Campus-Updater');
+            curl_setopt($ch, CURLOPT_USERAGENT, 'IAT-Campus-Updater');
             curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
             $content = curl_exec($ch);
             curl_close($ch);

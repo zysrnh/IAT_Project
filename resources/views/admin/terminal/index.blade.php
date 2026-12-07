@@ -119,7 +119,7 @@
                 <span class="w-3 h-3 rounded-full bg-[#EF4444] inline-block shadow-sm"></span>
                 <span class="w-3 h-3 rounded-full bg-[#F59E0B] inline-block shadow-sm"></span>
                 <span class="w-3 h-3 rounded-full bg-[#10B981] inline-block shadow-sm"></span>
-                <span class="ml-2 text-[11px] text-[#A7C2B8] font-mono tracking-tight hidden sm:inline">bash — piaud@iaipersis:~/project</span>
+                <span class="ml-2 text-[11px] text-[#A7C2B8] font-mono tracking-tight hidden sm:inline">bash — iat@iaipersis:~/project</span>
             </div>
 
             <!-- Terminal Actions -->
@@ -140,7 +140,7 @@
             <!-- Welcome Banner -->
             <div class="text-[#A7C2B8] text-xs pb-3 border-b border-[#0E3E30]/70 select-none">
                 <p class="text-[#10B981] font-bold">╔═══════════════════════════════════════════════════════════════════════╗</p>
-                <p class="text-[#10B981] font-bold">║  PIAUD IAI PERSIS BANDUNG — WEB ARTISAN TERMINAL CONSOLE v2.0         ║</p>
+                <p class="text-[#10B981] font-bold">║  IAT IAI PERSIS BANDUNG — WEB ARTISAN TERMINAL CONSOLE v2.0           ║</p>
                 <p class="text-[#10B981] font-bold">╚═══════════════════════════════════════════════════════════════════════╝</p>
                 <p class="mt-1">Environment: <span class="text-[#F59E0B]">{{ app()->environment() }}</span> | PHP: <span class="text-[#10B981]">{{ $phpVersion }}</span> | Database: <span class="text-[#10B981]">{{ $dbStatus }}</span></p>
                 <p class="text-[11px] text-[#A7C2B8]/80 mt-1">Ketik <span class="text-[#F59E0B] font-bold">help</span> untuk panduan perintah atau klik tombol shortcut di atas.</p>
@@ -160,7 +160,7 @@
         <form id="terminal-form" onsubmit="handleFormSubmit(event)" class="bg-[#051812] px-4 py-3 border-t border-[#0E3E30] flex items-center gap-2">
             @csrf
             <div class="flex items-center gap-1.5 shrink-0 text-[#10B981] font-bold select-none text-xs sm:text-sm">
-                <span>piaud@iaipersis:~$</span>
+                <span>iat@iaipersis:~$</span>
             </div>
             <input 
                 type="text" 
@@ -313,7 +313,7 @@
         header.className = 'flex items-center justify-between text-xs font-mono';
         header.innerHTML = `
             <div>
-                <span class="text-[#10B981] font-bold">piaud@iaipersis</span>:<span class="text-[#60A5FA]">~/project</span>$ 
+                <span class="text-[#10B981] font-bold">iat@iaipersis</span>:<span class="text-[#60A5FA]">~/project</span>$ 
                 <span class="text-white font-bold">${escapeHtml(cmd)}</span>
             </div>
             <div class="text-[11px] text-[#A7C2B8]/70 flex items-center gap-2">

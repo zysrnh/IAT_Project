@@ -120,86 +120,86 @@
                            value="{{ $settings['home_focus4_title'] ?? 'Pengembangan Karier' }}"
                            placeholder="Judul" class="neu-input w-full px-3 py-2 text-xs">
                     <input type="text" name="home_focus4_desc" 
-                           value="{{ $settings['home_focus4_desc'] ?? 'Menyiapkan calon pendidik dan praktisi PAUD' }}"
+                           value="{{ $settings['home_focus4_desc'] ?? 'Menyiapkan calon mufassir muda, akademisi, dan praktisi kajian Al-Qur\'an' }}"
                            placeholder="Deskripsi" class="neu-input w-full px-3 py-2 text-xs">
                 </div>
             </div>
         </div>
 
-        <!-- Section 3: Tentang Kami / Mengenal PIAUD -->
+        <!-- Section 3: Tentang Kami / Mengenal IAT -->
         <div class="neu-card p-6 space-y-4">
             <h3 class="font-serif font-bold text-base text-[#0F4C3A] flex items-center gap-2 border-b border-[#E3DAC7] pb-3">
                 <i class="fa-solid fa-circle-info"></i>
-                <span>3. Profil Singkat (Mengenal Program Studi PIAUD)</span>
+                <span>3. Profil Singkat (Mengenal Program Studi IAT)</span>
             </h3>
 
             <div class="space-y-4">
                 <div>
                     <label class="block text-xs font-bold text-[#1B2A2F] mb-1">Judul Bagian</label>
                     <input type="text" name="home_about_title" 
-                           value="{{ $settings['home_about_title'] ?? 'Mengenal Program Studi PIAUD' }}"
+                           value="{{ $settings['home_about_title'] ?? 'Mengenal Program Studi IAT' }}"
                            class="neu-input w-full px-3.5 py-2.5 text-xs text-[#1B2A2F]">
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-[#1B2A2F] mb-1">Paragraf 1</label>
                     <textarea name="home_about_p1" rows="3" 
-                              class="neu-input w-full px-3.5 py-2.5 text-xs text-[#1B2A2F]">{{ $settings['home_about_p1'] ?? 'Program Studi Pendidikan Islam Anak Usia Dini IAI Persis Bandung berfokus pada pendidikan dan pengembangan anak usia dini melalui pembelajaran yang sesuai tahap perkembangan, kreatif, dan berlandaskan nilai-nilai Islam.' }}</textarea>
+                              class="neu-input w-full px-3.5 py-2.5 text-xs text-[#1B2A2F]">{{ $settings['home_about_p1'] ?? 'Program Studi Ilmu Al-Qur\'an dan Tafsir (IAT) IAI Persis Bandung berfokus pada pengkajian teks Al-Qur\'an, metodologi tafsir, ilmu-ilmu Al-Qur\'an, serta penguatan tradisi keilmuan Islam yang berbasis turats dan konteks kontemporer.' }}</textarea>
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-[#1B2A2F] mb-1">Paragraf 2</label>
                     <textarea name="home_about_p2" rows="2" 
-                              class="neu-input w-full px-3.5 py-2.5 text-xs text-[#1B2A2F]">{{ $settings['home_about_p2'] ?? 'Bagian ini dilengkapi dengan kurikulum integratif, pembinaan akhlak karimah, profil lulusan unggul, serta fasilitas laboratorium pembelajaran yang representatif.' }}</textarea>
+                              class="neu-input w-full px-3.5 py-2.5 text-xs text-[#1B2A2F]">{{ $settings['home_about_p2'] ?? 'Program studi ini memadukan kurikulum integratif, pembinaan tahfizh dan qira\'at, penelitian tafsir, serta pengabdian masyarakat berbasis nilai-nilai Al-Qur\'an.' }}</textarea>
                 </div>
 
                 <div class="space-y-2">
                     <label class="block text-xs font-bold text-[#1B2A2F]">3 Poin Keunggulan / Checklist</label>
                     <input type="text" name="home_about_check1" 
-                           value="{{ $settings['home_about_check1'] ?? 'Penguatan kompetensi pedagogis dan profesional calon pendidik.' }}"
+                           value="{{ $settings['home_about_check1'] ?? 'Penguatan metodologi Ulumul Qur\'an dan keilmuan tafsir klasik maupun kontemporer.' }}"
                            placeholder="Poin 1" class="neu-input w-full px-3 py-2 text-xs">
                     <input type="text" name="home_about_check2" 
-                           value="{{ $settings['home_about_check2'] ?? 'Pengembangan pembelajaran kreatif, inklusif, dan sesuai perkembangan anak.' }}"
+                           value="{{ $settings['home_about_check2'] ?? 'Pembinaan kompetensi bahasa Arab, tahfizh, dan penelitian teks keislaman.' }}"
                            placeholder="Poin 2" class="neu-input w-full px-3 py-2 text-xs">
                     <input type="text" name="home_about_check3" 
-                           value="{{ $settings['home_about_check3'] ?? 'Integrasi nilai-nilai Islam dalam praktik pendidikan anak usia dini.' }}"
+                           value="{{ $settings['home_about_check3'] ?? 'Integrasi nilai-nilai Al-Qur\'an dalam pengajaran, dakwah, dan kehidupan bermasyarakat.' }}"
                            placeholder="Poin 3" class="neu-input w-full px-3 py-2 text-xs">
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-[#1B2A2F] mb-1">Caption Kartu Ilustrasi Kiri</label>
                     <input type="text" name="home_about_caption" 
-                           value="{{ $settings['home_about_caption'] ?? 'Mendampingi anak tumbuh dengan ilmu dan akhlak' }}"
+                           value="{{ $settings['home_about_caption'] ?? 'Meneguhkan keilmuan Al-Qur\'an dan tafsir yang berintegritas' }}"
                            class="neu-input w-full px-3.5 py-2.5 text-xs text-[#1B2A2F]">
                 </div>
             </div>
         </div>
 
-        <!-- Section 4: Publikasi Ilmiah / Jurnal PIAUDKU -->
+        <!-- Section 4: Publikasi Ilmiah / Jurnal IAT -->
         <div class="neu-card p-6 space-y-4">
             <h3 class="font-serif font-bold text-base text-[#0F4C3A] flex items-center gap-2 border-b border-[#E3DAC7] pb-3">
                 <i class="fa-solid fa-book-bookmark"></i>
-                <span>4. Publikasi Ilmiah (Jurnal PIAUDKU)</span>
+                <span>4. Publikasi Ilmiah (Jurnal IAT)</span>
             </h3>
 
             <div class="space-y-4">
                 <div>
                     <label class="block text-xs font-bold text-[#1B2A2F] mb-1">Judul Jurnal</label>
                     <input type="text" name="home_journal_title" 
-                           value="{{ $settings['home_journal_title'] ?? 'Jurnal PIAUD: PIAUDKU' }}"
+                           value="{{ $settings['home_journal_title'] ?? 'Jurnal Ilmiah IAT' }}"
                            class="neu-input w-full px-3.5 py-2.5 text-xs text-[#1B2A2F]">
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-[#1B2A2F] mb-1">Deskripsi Publikasi Jurnal</label>
                     <textarea name="home_journal_desc" rows="3" 
-                              class="neu-input w-full px-3.5 py-2.5 text-xs text-[#1B2A2F]">{{ $settings['home_journal_desc'] ?? 'Jelajahi publikasi ilmiah, artikel penelitian, dan kajian seputar pendidikan Islam anak usia dini melalui portal jurnal resmi PIAUD IAI Persis Bandung.' }}</textarea>
+                              class="neu-input w-full px-3.5 py-2.5 text-xs text-[#1B2A2F]">{{ $settings['home_journal_desc'] ?? 'Jelajahi publikasi ilmiah, artikel penelitian, dan kajian seputar ilmu Al-Qur\'an dan tafsir melalui portal jurnal resmi IAI Persis Bandung.' }}</textarea>
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-[#1B2A2F] mb-1">Link URL Portal Jurnal OJS</label>
                     <input type="url" name="home_journal_url" 
-                           value="{{ $settings['home_journal_url'] ?? 'https://journal.iaipibandung.ac.id/index.php/piaudku/index' }}"
+                           value="{{ $settings['home_journal_url'] ?? 'https://journal.iaipibandung.ac.id' }}"
                            class="neu-input w-full px-3.5 py-2.5 text-xs text-[#1B2A2F]">
                 </div>
             </div>

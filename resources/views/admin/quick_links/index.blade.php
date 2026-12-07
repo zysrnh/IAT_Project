@@ -219,7 +219,7 @@
 
             <div>
                 <label class="block text-xs font-bold text-[#1B2A2F] mb-1">Atau Gunakan URL Logo Eksternal</label>
-                <input type="text" name="logo_url" placeholder="/images/piaud/logo-siakad.png" class="neu-input w-full px-3 py-2 text-xs font-mono">
+                <input type="text" name="logo_url" placeholder="/media/logo-siakad.png" class="neu-input w-full px-3 py-2 text-xs font-mono">
             </div>
 
             <!-- Checkbox Show / Hide Title -->

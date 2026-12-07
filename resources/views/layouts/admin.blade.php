@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Admin Dashboard') - PIAUD IAI Persis Bandung</title>
+    <title>@yield('title', 'Admin Dashboard') - IAT IAI Persis Bandung</title>
     
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{{ asset('images/logo_kampus.png') }}?v=2">
@@ -201,7 +201,7 @@
                     P
                 </div>
                 <div>
-                    <h2 class="font-bold text-sm text-[#0F4C3A] tracking-tight leading-tight">PIAUD PERSIS</h2>
+                    <h2 class="font-bold text-sm text-[#0F4C3A] tracking-tight leading-tight">IAT PERSIS</h2>
                     <p class="text-[10px] text-[#5C6B73] font-semibold uppercase tracking-wider">Panel Admin CMS</p>
                 </div>
             </div>
@@ -328,7 +328,7 @@
         <header class="bg-[#FAF6EC] border-b border-[#E3DAC7] px-8 py-4 flex items-center justify-between shrink-0">
             <div>
                 <h1 class="font-serif font-bold text-xl text-[#0F4C3A]">@yield('header', 'Dashboard')</h1>
-                <p class="text-xs text-[#5C6B73]">@yield('subheader', 'Kelola informasi Program Studi S1 PIAUD IAI Persis Bandung')</p>
+                <p class="text-xs text-[#5C6B73]">@yield('subheader', 'Kelola informasi Program Studi S1 IAT IAI Persis Bandung')</p>
             </div>
 
             <div class="flex items-center gap-3">

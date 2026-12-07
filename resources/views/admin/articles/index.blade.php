@@ -2,7 +2,7 @@
 
 @section('title', 'Artikel & Berita Kegiatan')
 @section('header', 'Daftar Artikel & Berita')
-@section('subheader', 'Publikasi warta kegiatan, artikel parenting islami, dan opini akademik')
+@section('subheader', 'Publikasi warta kegiatan, kajian tafsir, dan opini akademik')
 
 @section('content')
 <div class="space-y-6">

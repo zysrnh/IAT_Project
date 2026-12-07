@@ -25,12 +25,12 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-[#1B2A2F] mb-1">Nama Fakultas</label>
-                    <input type="text" name="faculty_name" value="{{ $settings['faculty_name'] ?? 'Fakultas Tarbiyah' }}"
+                    <input type="text" name="faculty_name" value="{{ $settings['faculty_name'] ?? 'Fakultas Ushuluddin' }}"
                            class="neu-input w-full px-3.5 py-2.5 text-xs text-[#1B2A2F]">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-[#1B2A2F] mb-1">Nama Program Studi</label>
-                    <input type="text" name="program_name" value="{{ $settings['program_name'] ?? 'Pendidikan Islam Anak Usia Dini (PIAUD)' }}"
+                    <input type="text" name="program_name" value="{{ $settings['program_name'] ?? 'Ilmu Al-Qur\'an dan Tafsir (IAT)' }}"
                            class="neu-input w-full px-3.5 py-2.5 text-xs text-[#1B2A2F]">
                 </div>
                 <div>
@@ -62,7 +62,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-[#1B2A2F] mb-1">Email Resmi Prodi</label>
-                    <input type="email" name="email" value="{{ $settings['email'] ?? 'piaud@iaipibandung.ac.id' }}"
+                    <input type="email" name="email" value="{{ $settings['email'] ?? 'iat@iaipibandung.ac.id' }}"
                            class="neu-input w-full px-3.5 py-2.5 text-xs text-[#1B2A2F]">
                 </div>
                 <div>
@@ -114,17 +114,17 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
                     <label class="block text-xs font-bold text-[#1B2A2F] mb-1"><i class="fa-brands fa-instagram text-pink-600 mr-1"></i> Instagram URL</label>
-                    <input type="text" name="instagram_url" value="{{ $settings['instagram_url'] ?? 'https://instagram.com/piaud_iaipersis' }}"
+                    <input type="text" name="instagram_url" value="{{ $settings['instagram_url'] ?? 'https://instagram.com/iat_iaipersis' }}"
                            class="neu-input w-full px-3.5 py-2.5 text-xs text-[#1B2A2F]" placeholder="https://instagram.com/...">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-[#1B2A2F] mb-1"><i class="fa-brands fa-youtube text-red-600 mr-1"></i> YouTube URL</label>
-                    <input type="text" name="youtube_url" value="{{ $settings['youtube_url'] ?? 'https://youtube.com/@piaudiaipersis' }}"
+                    <input type="text" name="youtube_url" value="{{ $settings['youtube_url'] ?? 'https://youtube.com/@iatiaipersis' }}"
                            class="neu-input w-full px-3.5 py-2.5 text-xs text-[#1B2A2F]" placeholder="https://youtube.com/...">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-[#1B2A2F] mb-1"><i class="fa-brands fa-facebook text-blue-600 mr-1"></i> Facebook URL</label>
-                    <input type="text" name="facebook_url" value="{{ $settings['facebook_url'] ?? 'https://facebook.com/piaud.iaipersis' }}"
+                    <input type="text" name="facebook_url" value="{{ $settings['facebook_url'] ?? 'https://facebook.com/iat.iaipersis' }}"
                            class="neu-input w-full px-3.5 py-2.5 text-xs text-[#1B2A2F]" placeholder="https://facebook.com/...">
                 </div>
             </div>
@@ -140,7 +140,7 @@
             <div class="space-y-4">
                 <div>
                     <label class="block text-xs font-bold text-[#1B2A2F] mb-1">Judul Banner CTA Footer (Ajakan Konsultasi)</label>
-                    <input type="text" name="footer_cta_title" value="{{ $settings['footer_cta_title'] ?? 'Siap Menjadi Pendidik Generasi Emas yang Berkarakter Islami?' }}"
+                    <input type="text" name="footer_cta_title" value="{{ $settings['footer_cta_title'] ?? 'Siap Mendalami Ilmu Al-Qur\'an dan Tafsir Bersama Kami?' }}"
                            class="neu-input w-full px-3.5 py-2.5 text-xs text-[#1B2A2F]">
                 </div>
 
@@ -152,7 +152,7 @@
 
                 <div>
                     <label class="block text-xs font-bold text-[#1B2A2F] mb-1">Teks Hak Cipta / Copyright Footer</label>
-                    <input type="text" name="footer_copyright" value="{{ $settings['footer_copyright'] ?? 'Program Studi S1 PIAUD IAI Persis Bandung. Hak Cipta Dilindungi Undang-Undang.' }}"
+                    <input type="text" name="footer_copyright" value="{{ $settings['footer_copyright'] ?? 'Program Studi S1 IAT IAI Persis Bandung. Hak Cipta Dilindungi Undang-Undang.' }}"
                            class="neu-input w-full px-3.5 py-2.5 text-xs text-[#1B2A2F]">
                 </div>
             </div>
