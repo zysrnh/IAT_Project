@@ -56,6 +56,9 @@ class IatDataSeeder extends Seeder
             );
         }
 
+        // Hapus akun lama berdomain @piaud.* setelah akun @iat.* dipastikan aktif
+        User::where('email', 'like', '%@piaud.%')->delete();
+
         // 2. Site Settings Program Studi S1 Ilmu Al-Qur'an dan Tafsir (IAT)
         $settings = [
             'institution_name' => 'IAI Persis Bandung',

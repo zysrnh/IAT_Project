@@ -167,7 +167,7 @@ export const siteData: SiteData = {
         email: null,
         officeHours: 'Senin sampai Jumat, pukul 08.00 sampai 16.00 WIB',
         mapEmbedUrl: null,
-        registrationUrl: null,
+        registrationUrl: 'https://iaipibdg.sevimaplatform.com/spmbfront/home',
     },
     navigation: [
         { label: 'Beranda', href: '/' },
