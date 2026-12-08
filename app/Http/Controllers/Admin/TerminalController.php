@@ -296,6 +296,50 @@ TXT;
                 ]);
             }
 
+            // 3b. Command khusus: iat:cleanup (bersihkan temp_git_sync, sisa folder piaud, seed IAT, sync:build, optimize:clear)
+            if ($command === 'iat:cleanup') {
+                $log = [];
+                $tempSyncDir = storage_path('app/temp_git_sync');
+                if (File::isDirectory($tempSyncDir)) {
+                    File::deleteDirectory($tempSyncDir);
+                    $log[] = "🗑️ Dihapus: storage/app/temp_git_sync";
+                }
+
+                $piaudImagesDir = public_path('images/piaud');
+                if (File::isDirectory($piaudImagesDir)) {
+                    File::deleteDirectory($piaudImagesDir);
+                    $log[] = "🗑️ Dihapus: public/images/piaud";
+                }
+
+                $envPath = base_path('.env');
+                if (File::exists($envPath)) {
+                    $envContent = File::get($envPath);
+                    if (preg_match('/^APP_NAME=.*piaud.*/im', $envContent)) {
+                        $updatedEnv = preg_replace('/^APP_NAME=.*$/m', 'APP_NAME="IAT IAI Persis Bandung"', $envContent);
+                        File::put($envPath, $updatedEnv);
+                        $log[] = "✅ APP_NAME di .env diperbarui ke 'IAT IAI Persis Bandung'";
+                    }
+                }
+
+                Artisan::call('db:seed', ['--class' => 'IatDataSeeder', '--force' => true]);
+                $log[] = "✅ IatDataSeeder selesai:\n" . trim(Artisan::output());
+
+                Artisan::call('sync:build');
+                $log[] = "✅ sync:build selesai:\n" . trim(Artisan::output());
+
+                Artisan::call('optimize:clear');
+                $log[] = "✅ optimize:clear selesai:\n" . trim(Artisan::output());
+
+                $elapsed = number_format(microtime(true) - $startTime, 2) . 's';
+                return response()->json([
+                    'success' => true,
+                    'command' => $rawCommand,
+                    'output' => implode("\n\n", $log),
+                    'execution_time' => $elapsed,
+                    'exit_code' => 0,
+                ]);
+            }
+
             // 4. Eksekusi Artisan Command Standar (sync:build, migrate, db:seed, optimize:clear, dll)
             $parts = explode(' ', $command);
             $mainCommand = array_shift($parts);
